@@ -51,7 +51,10 @@ def main():
     for address in PAGES[source.name]:
         marker=f'\nlabel_{address:08X}:\n'
         if text.count(marker)!=1:raise ValueError('Owner entry label missing or duplicated')
-        cases=re.findall(rf'case 0x{address:08X}u:\s*(?:dr_cycles -= ([0-9]+)u;\s*)?goto label_{address:08X};',text)
+        # The chain return dispatcher also names the same labels. Only the
+        # initial entry switch establishes the block's prepaid clock offset.
+        dispatch=text[:text.index('\nlabel_')]
+        cases=re.findall(rf'case 0x{address:08X}u:\s*(?:dr_cycles -= ([0-9]+)u;\s*)?goto label_{address:08X};',dispatch)
         if len(cases)!=1:raise ValueError('Prepared entry clock offset differs')
         offset=int(cases[0] or 0)
         service="wii_menu_grid_entry" if address in GRID else "wii_menu_text_hook_call" if address in CHARWRITER else "wii_menu_frame_entry"
