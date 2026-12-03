@@ -1,3 +1,8 @@
+#include "wiillr/mm9_mods.h"
+#include "wiillr/menu_grid.h"
+#if WIILLR_MM9_RENDERER
+#include "wiillr/mm9_renderer_hook.h"
+#endif
 static unsigned char menu_sha256[1][32];
 static unsigned char menu_boot_sha256[32];
 static bool menu_boot_verified;
@@ -7,7 +12,7 @@ static char menu_system_status[1024];
 static WiiNandSetupInfo menu_import_info;
 static unsigned char menu_import_sha256[32];
 static char menu_keys_path[1024];
-#include WIILLR_MM9_LAUNCHER_TITLE
+#include WIILLR_GAME_LAUNCHER_POLICY
 #include "menu_launcher_mods.inc"
 static const char* game_caption(const WiiGx* gx){return gx->title==0x100000002ull?"Wii Menu":"Mega Man 9";}
 static bool product_pointing(const WiiGx* gx){return gx->title==0x100000002ull;}
@@ -70,7 +75,7 @@ bool wii_launcher_menu_session(const char* image) {
 
 static void menu_identity(const WiiNandSetupInfo* info) {
     snprintf(menu_system_status,sizeof menu_system_status,"%s%s%s",
-        info->menu_label,info->region_label[0]?" · ":"",info->region_label);
+        info->menu_label,info->region_label[0]?" Ã‚Â· ":"",info->region_label);
 }
 static int import_menu_system(const char* source,char* out,size_t out_capacity,
                               char* error,size_t error_capacity) {

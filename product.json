@@ -31,7 +31,11 @@
     {
       "name": "mega-man-9",
       "path": "external/MegaMan9Recomp",
-      "repository": "https://github.com/mstan/MegaMan9Recomp.git"
+      "repository": "https://github.com/mstan/MegaMan9Recomp.git",
+      "checkout": "source",
+      "revision": "5a45bf70379ca6912f5094cc2661e6f8fe700968",
+      "cmake_variable": "WIILLR_MM9_ROOT"
     }
-  ]
+  ],
+  "cover": "docs/images/wii-menu-running.png"
 }

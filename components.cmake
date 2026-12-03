@@ -1,3 +1,4 @@
+target_include_directories(wii_boot PUBLIC "${WIILLR_MENU_ROOT}/include")
 set(WIILLR_MENU_PICTURES "none" CACHE STRING "Wii Menu native Picture provider: none, declared-slice or strict")
 set_property(CACHE WIILLR_MENU_PICTURES PROPERTY STRINGS none declared-slice strict)
 if(NOT WIILLR_MENU_PICTURES MATCHES "^(none|declared-slice|strict)$")

@@ -56,59 +56,22 @@ extract the complete archive and open **Wii Menu**. Import your supported NAND
 backup or extracted system folder in the launcher. The source-build arguments
 below are not needed to run the downloaded application.
 
-## Local builds
+## Source build
 
-```sh
-git clone https://github.com/mstan/wii-menu-recomp.git
-cd wii-menu-recomp
-git submodule update --init wiillr
-```
-
-These are maintainer source-build commands. The generated-code input bundle is
-private; a public clone and a NAND backup alone do not currently supply it.
-Use the matching native toolchain and qualified build inputs described in the
-engine's [build guide](https://github.com/mstan/wiillr/blob/f8f846f50f0ccb3890fb313406776b7b7c5b0e14/docs/building.md).
-
-Windows PowerShell:
+Initialize the pinned engine recursively, then use its shared entry:
 
 ```powershell
-./tools/build-windows.ps1 --inputs "C:/wii-build-inputs" --jobs 2
+git submodule update --init --recursive
+python wiillr/tools/title.py --title product.json build --source ORIGINAL_NAND --build-dir WORK --output-dir OUTPUT --jobs 2
 ```
 
-Linux:
+The engine verifies the original channel/system content, generates its native
+catalog and fetches the pinned public source providers. No private catalog
+download is required. Original inputs stay read-only. Windows builds use
+MinGW-w64; release builds are optimized. Keep `WORK` outside the source tree.
+The engine also owns packaging, dependency closure and license notices.
 
-```sh
-bash tools/build-linux.sh --inputs /path/to/wii-build-inputs --jobs 2
-```
-
-macOS:
-
-```sh
-bash tools/build-macos.sh --inputs /path/to/wii-build-inputs --jobs 2
-```
-
-The consumer selects the product automatically. Its version defaults to the
-value in `product.json`; `--version 0.1.1-local.1` is an optional package-label
-override, unrelated to Wii Menu 4.3U. `--inputs` (or `--inputs-dir`) accepts a verified developer bundle directory
-or checksum-pinned ZIP containing `inputs.json`, sources and the qualified catalog.
-It does not point to a NAND or game folder.
-
-Build working files default to `build/HOST-ARCH` and archives to `dist`.
-Use `--build-dir` and `--output-dir` to override them. Add `--check` to validate
-the input bundle and basic prerequisites without compiling or launching a game. The engine's
-[argument reference](https://github.com/mstan/wiillr/blob/f8f846f50f0ccb3890fb313406776b7b7c5b0e14/docs/building.md#build-arguments)
-defines valid products, inputs, versions and common errors.
-
-`product.json` owns the product identity and default version. `tools/build.py`
-selects this consumer's provider and delegates compilation to the pinned engine;
-`tools/package.py` packages explicit outputs with the consumer's documentation
-and required source/license notices. Builds run locally. The adaptive preview
-archive targets Windows x86_64. These wrappers have passed a fresh Windows
-source build with the matching input bundle. Linux and macOS scripts are
-provided; native consumer builds and runtime qualification on those hosts
-remain pending.
-
-The provider and consumer build scripts use [GPLv3 or later](LICENSE).
-[Licensing details](LICENSING.md) preserve upstream terms and earlier grants. The engine's
-[Menu annotation guide](https://github.com/mstan/wiillr/blob/f8f846f50f0ccb3890fb313406776b7b7c5b0e14/docs/wii-menu-references.md)
-records the original-version identities and reverse-engineering references.
+The default branch and its pins describe the source build. Existing historical
+release instructions describe their corresponding release, not this recipe.
+Build success is separate from gameplay acceptance. Preserve native saves and
+player settings when updating.
