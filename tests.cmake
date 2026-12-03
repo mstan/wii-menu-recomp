@@ -1,3 +1,26 @@
+add_executable(test_wii_native_bindings "${WIILLR_MENU_ROOT}/tests/test_native.c")
+target_include_directories(test_wii_native_bindings PRIVATE include
+  ${WIILLR_CORE_SOURCE_DIR}/dsp_lle/include ${WIILLR_POWERPC_SOURCE_DIR}/runtime/include)
+target_compile_definitions(test_wii_native_bindings PRIVATE
+  WIILLR_MENU_PICTURES=1 WIILLR_MM9_RENDERER=1)
+target_link_libraries(test_wii_native_bindings PRIVATE gcn_runtime_core)
+add_test(NAME wii_native_page_bindings COMMAND test_wii_native_bindings)
+if(TARGET dr_native_chain)
+  add_executable(test_wii_native_chain "${WIILLR_MENU_ROOT}/tests/test_native.c")
+  target_include_directories(test_wii_native_chain PRIVATE include ${WIILLR_CORE_SOURCE_DIR}/include
+    ${WIILLR_CORE_SOURCE_DIR}/dsp_lle/include ${WIILLR_POWERPC_SOURCE_DIR}/runtime/include)
+  target_compile_definitions(test_wii_native_chain PRIVATE WIILLR_NATIVE_CHAIN=1
+    WIILLR_NATIVE_OWNED_PAGES=0xffffffffu WIILLR_MM9_RENDERER=1 WIILLR_MENU_PICTURES=1)
+  target_link_libraries(test_wii_native_chain PRIVATE gcn_runtime_core dr_native_chain)
+  add_test(NAME wii_native_chain_bindings COMMAND test_wii_native_chain)
+endif()
+
+    add_executable(test_wii_wad "${WIILLR_MM9_ROOT}/tests/test_wad.cpp")
+    target_include_directories(test_wii_wad PRIVATE native "${WIILLR_DSP_DONOR_SOURCE}/Externals/mbedtls/include")
+    target_compile_definitions(test_wii_wad PRIVATE MBEDTLS_CONFIG_FILE="wad_crypto_config.h")
+    target_link_libraries(test_wii_wad PRIVATE wii_wad)
+    add_test(NAME wii_wad_import COMMAND test_wii_wad "${CMAKE_CURRENT_BINARY_DIR}")
+
 add_executable(test_wii_menu_font "${WIILLR_MENU_ROOT}/tests/test_menu_font.cpp" native/menu_text.cpp native/menu_text_draw.cpp)
 target_include_directories(test_wii_menu_font PRIVATE include ${WIILLR_CORE_SOURCE_DIR}/include)
 add_test(NAME wii_menu_font_resources COMMAND test_wii_menu_font)

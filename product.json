@@ -1,5 +1,9 @@
 {
   "name": "Wii Menu",
+  "original": {
+    "boot_sha1": "26116613f624061ba99c8d1a299aaa6efa85670d",
+    "code_ranges": [["0x81330000", "0x816df000"]]
+  },
   "engine_product": "wii-menu",
   "version": "0.1.4",
   "provider": "src/menu_grid.c",
@@ -31,7 +35,11 @@
     {
       "name": "mega-man-9",
       "path": "external/MegaMan9Recomp",
-      "repository": "https://github.com/mstan/MegaMan9Recomp.git"
+      "repository": "https://github.com/mstan/MegaMan9Recomp.git",
+      "checkout": "source",
+      "revision": "92c9a7ae12a97f5261ddc0138e6f277a32e85e02",
+      "cmake_variable": "WIILLR_MM9_ROOT"
     }
-  ]
+  ],
+  "cover": "docs/images/wii-menu-running.png"
 }

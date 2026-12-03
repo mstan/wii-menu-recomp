@@ -1,5 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-#include WIILLR_MM9_NATIVE_TITLE
+#include WIILLR_GAME_NATIVE_POLICY
+#if WIILLR_MENU_PICTURES
+#include "wiillr/menu_picture_hook.h"
+#endif
+enum {HOOK_MENU=8};
 static void product_hook_pages(void){
     mm9_hook_pages();
 #if WIILLR_MENU_PICTURES
