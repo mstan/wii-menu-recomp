@@ -28,7 +28,7 @@ set_property(SOURCE src/launcher.c "${WIILLR_MENU_ROOT}/tests/test_launcher_wind
 
 set_property(SOURCE "${WIILLR_MENU_ROOT}/tests/test_launcher_window.c" APPEND PROPERTY COMPILE_DEFINITIONS "WIILLR_ENGINE_LAUNCHER_SOURCE=\"${CMAKE_CURRENT_SOURCE_DIR}/src/launcher.c\"")
 
-set_property(SOURCE src/native.c tests/test_native.c APPEND PROPERTY COMPILE_DEFINITIONS "WIILLR_GAME_NATIVE_POLICY=\"${WIILLR_MM9_ROOT}/src/native_title.inc\"")
+set_property(SOURCE src/native.c "${WIILLR_MENU_ROOT}/tests/test_native.c" APPEND PROPERTY COMPILE_DEFINITIONS "WIILLR_GAME_NATIVE_POLICY=\"${WIILLR_MM9_ROOT}/src/native_title.inc\"")
 
 set(_menu_codec_sources native/menu_picture.cpp native/menu_text.cpp native/menu_text_draw.cpp
   "${WIILLR_MENU_ROOT}/src/menu_picture_hook.c" "${WIILLR_MENU_ROOT}/src/menu_text_hook.c")
@@ -47,3 +47,7 @@ set_property(SOURCE src/machine.c APPEND PROPERTY COMPILE_DEFINITIONS
   "WIILLR_MACHINE_POLICY=\"${WIILLR_MENU_ROOT}/src/machine_policy.inc\"")
 set_property(SOURCE src/discover.c APPEND PROPERTY COMPILE_DEFINITIONS
   "WIILLR_SESSION_POLICY=\"${WIILLR_MENU_ROOT}/src/session_policy.inc\"")
+
+set_property(SOURCE "${WIILLR_MENU_ROOT}/tests/test_native.c" APPEND PROPERTY COMPILE_DEFINITIONS
+  "WIILLR_NATIVE_POLICY=\"${WIILLR_NATIVE_POLICY}\""
+  "WIILLR_ENGINE_NATIVE_SOURCE=\"${CMAKE_CURRENT_SOURCE_DIR}/src/native.c\"")
