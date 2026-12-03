@@ -37,7 +37,7 @@
       "path": "external/MegaMan9Recomp",
       "repository": "https://github.com/mstan/MegaMan9Recomp.git",
       "checkout": "source",
-      "revision": "92c9a7ae12a97f5261ddc0138e6f277a32e85e02",
+      "revision": "c05197a00706fddc2561390982e17034b45be3e1",
       "cmake_variable": "WIILLR_MM9_ROOT"
     }
   ],
