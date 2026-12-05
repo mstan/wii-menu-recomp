@@ -23,3 +23,14 @@ The independent `tools/annotate_wii_menu.py` and its isolated
 `tests/test_wii_menu_annotations.py` retain PolyForm Noncommercial 1.0.0.
 See `LICENSES/PolyForm-Noncommercial-1.0.0.txt`. These terms apply only to
 those standalone inspection files, not to the GPL runtime or its build.
+
+## Console photograph
+
+The launcher cover `assets/wii-console.png` is the unmodified **Wii-Console.png**
+photograph by **Evan-Amos**, downloaded from
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Wii-Console.png).
+The photographer released this image into the public domain. The source-code
+license does not replace that dedication.
+
+Original image: <https://upload.wikimedia.org/wikipedia/commons/f/f3/Wii-Console.png>.
+SHA-256: `f1e0ae680f45c60580f9250b5a05e36bb78a24b97e4d6d7f576297c37cd5cc1d`.
