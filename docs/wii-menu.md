@@ -56,7 +56,7 @@ console when those files are available; Menu import does not invent missing IOS
 licenses or firmware. Existing native saves remain part of the managed profile.
 
 For a stopped test copy, developers can use the verified
-[dependency installer](building.md#adding-an-original-ios-dependency) to merge an
+[dependency installer](https://github.com/mstan/wiillr/blob/main/docs/building.md#adding-an-original-ios-dependency) to merge an
 original IOS title from a separate NAND source. Keep original IOS LLE/OTP
 qualification separate from the native service provider.
 
@@ -64,7 +64,8 @@ qualification separate from the native service provider.
 
 Use the mouse as the pointer, left click for A and right click for B. Keyboard
 **A** is the default HOME binding; change it in **Settings → Controller**.
-**F1** opens settings during play. Controller mappings and window geometry persist.
+**F1** opens settings during play; Resume continues the current session. HOME
+remains enabled in this Menu package. Controller mappings and window geometry persist.
 
 The launcher has separate Player 1–4 Wii Remote assignments. **Wii Peripherals**
 below them provides two USB slots and one SD slot:
@@ -84,7 +85,7 @@ detaches the selected image. Settings survive restart.
 
 Fresh settings use widescreen and **Fit to screen**. **Mods** contains Wii system
 options, including internal resolution; game-specific Mega Man 9 mods belong in
-its [separate launcher](mega-man-9.md). Higher internal resolutions increase GPU
+its [separate launcher](https://github.com/mstan/MegaMan9Recomp). Higher internal resolutions increase GPU
 cost and do not create new detail in bitmap artwork.
 
 Development builds with the native Menu layout provider also offer **Adaptive
@@ -127,7 +128,7 @@ Replace the application package while retaining your per-user preferences and
 managed NAND. Do not copy a fresh template over existing native saves.
 `WIILLR_USER_DIR` can select an explicit profile location.
 
-See [building and releases](building.md) for Windows, Linux and macOS commands.
-See [developer tools](developer-tools.md) for input inspection and native code
+See [building and releases](https://github.com/mstan/wiillr/blob/main/docs/building.md) for Windows, Linux and macOS commands.
+See [developer tools](https://github.com/mstan/wiillr/blob/main/docs/developer-tools.md) for input inspection and native code
 preparation, and [Menu source and annotation references](wii-menu-references.md)
 for the versioned decompilation, symbols and system documentation. wiillr is independent software and is not affiliated with Nintendo.
