@@ -8,8 +8,7 @@ configurable Wii Remotes and image-backed Wii peripherals.
 - The original channel grid, Wii Settings, Message Board and Save Data screens.
 - A dedicated launcher with NAND import and a managed writable system profile.
 - Mouse pointing, four Wii Remote assignments, USB keyboard typing and USB/SD images.
-- Widescreen **Fit to screen**, internal-resolution controls and a consistent
-  window when entering a supported channel and returning through HOME.
+- Widescreen **Fit to screen** and internal-resolution controls.
 
 ![Wii Menu launcher with NAND import, four player assignments, USB ports and SD Card](images/wii-menu-launcher.png)
 
@@ -113,14 +112,13 @@ IP/DNS. Existing connection settings are preserved. Host IPv4 sockets and DNS
 are available; AOSS, SSL, online WiiConnect24 and Nintendo service availability
 are outside the release's qualified feature set.
 
-Installed supported channels retain their original Menu entry and HOME return
-flow. Wii Menu → Mega Man 9 → HOME → Wii Menu preserves the window and pointer.
-This package does not install channel content for you or provide arbitrary Wii
-title compatibility.
+Installed-channel startup and returning through HOME remain experimental in
+this release. They require the channel's original installed content and system
+dependencies. This package does not install channel content for you or provide
+arbitrary Wii title compatibility.
 
 Known native-title limitation: HOME during Mega Man 9's early startup can stop
-the renderer on an unsupported modal fade. Its title-screen HOME return has
-passed qualification; early-startup return remains unresolved.
+the renderer on an unsupported modal fade.
 
 ## Updates and building
 
