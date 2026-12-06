@@ -46,13 +46,13 @@ release's native-provider checks.
 
 ## Channel system dependencies
 
-Booting the Menu does not establish that every installed channel has all of its
-original system dependencies. Channel startup may also request the ticket, TMD
-and content of its required IOS version. For example, a Menu-only profile without
-IOS37 can show a supported channel's banner but return to the Menu when Start
-requests that dependency. Import a complete compatible backup from your own
-console when those files are available; Menu import does not invent missing IOS
-licenses or firmware. Existing native saves remain part of the managed profile.
+Supported native channels can pass the Menu's IOS presence check without a
+separate original IOS installation. An existing installation in the selected
+backup always takes priority. A channel that actually reads IOS files still
+needs those original files in its backup; the application does not create or
+download them. Channel content must also be supplied, and arbitrary title or
+IOS compatibility is not implied. Existing native saves remain in the managed
+profile.
 
 For a stopped test copy, developers can use the verified
 [dependency installer](https://github.com/mstan/wiillr/blob/main/docs/building.md#adding-an-original-ios-dependency) to merge an
@@ -113,9 +113,10 @@ are available; AOSS, SSL, online WiiConnect24 and Nintendo service availability
 are outside the release's qualified feature set.
 
 Installed-channel startup and returning through HOME remain experimental in
-this release. They require the channel's original installed content and system
-dependencies. This package does not install channel content for you or provide
-arbitrary Wii title compatibility.
+this release. Mega Man 9 can start from the Menu and return through HOME from
+its title screen. The channel's original installed content is required; native
+IOS presence is supplied only for supported versions. This package does not
+install channel content or provide arbitrary Wii title compatibility.
 
 Known native-title limitation: HOME during Mega Man 9's early startup can stop
 the renderer on an unsupported modal fade.
