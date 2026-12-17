@@ -68,7 +68,8 @@ python wiillr/tools/title.py --title product.json build --source ORIGINAL_NAND -
 The engine verifies the original channel/system content, generates its native
 catalog and fetches the pinned public source providers. No private catalog
 download is required. Original inputs stay read-only. Windows builds use
-MinGW-w64; release builds are optimized. Keep `WORK` outside the source tree.
+MinGW-w64 and a Rust toolchain with the x86_64-pc-windows-gnu target for
+the shared LZ11 decoder. Release builds are optimized. Keep `WORK` outside the source tree.
 The engine also owns packaging, dependency closure and license notices.
 
 The default branch and its pins describe the source build. Existing historical
